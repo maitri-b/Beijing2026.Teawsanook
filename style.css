@@ -208,3 +208,4 @@ noscript{display:block;padding:40px 20px;text-align:center}
 .cardl a.btn,.cardl a.btn:visited{color:#fff}
 .cover-top .wrap{gap:12px}
 .cover-top .kick:last-child{text-align:right}
+.note+.cardl{margin-top:12px}
