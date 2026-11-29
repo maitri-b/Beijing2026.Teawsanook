@@ -71,7 +71,7 @@ function dayPage(d){
   return h;
 }
 function home(){
-  var h='<section class="cover"><img class="bg" src="'+I("pg01_14")+'" alt=""><div class="cover-top"><div class="wrap"><span class="kick">4 – 7 DEC 2026</span><span class="kick">กรุ๊ปพี่โจ้</span></div></div>';
+  var h='<section class="cover"><img class="bg" src="'+I("pg01_14")+'" alt=""><div class="cover-top"><div class="wrap"><span class="kick">4 – 7 DEC 2026</span><span class="kick">ทริปคุณนิติพันธุ์และเพื่อนๆ</span></div></div>';
   h+='<div class="wrap"><div class="kick">BEIJING · 4 DAYS 2 NIGHTS</div><h1>ปักกิ่ง <em>4 วัน 2 คืน</em><br>กำแพงเมืองจีน · Universal</h1><p class="sub">พระราชวังต้องห้าม หอฟ้าเทียนถาน ซานลี่ถุน Universal Beijing Resort กำแพงเมืองจีนด่านจูหยงกวน และพระราชวังฤดูร้อน</p>';
   h+='<div class="facts"><span>4 – 7 ธ.ค. 2569</span><span>กรุงเทพฯ ⇄ ปักกิ่ง</span><span>Air China</span></div><a class="btn" href="#/trip">เริ่มดูข้อมูลทริป '+ICON.arr+'</a></div></section>';
   h+='<section class="toc"><div class="wrap"><div class="sec-k">Itinerary</div><h2 class="big">สารบัญการเดินทาง</h2><ul>';

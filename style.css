@@ -204,3 +204,7 @@ noscript{display:block;padding:40px 20px;text-align:center}
 .end .meta dd a{color:#fff}
 .cardl a{color:var(--red-d)}
 .nw{white-space:nowrap}
+
+.cardl a.btn,.cardl a.btn:visited{color:#fff}
+.cover-top .wrap{gap:12px}
+.cover-top .kick:last-child{text-align:right}
