@@ -95,7 +95,7 @@ function trip(){
 }
 function hotel(){
   var h='<section class="hero"><img src="'+I("pg10_82")+'" alt=""><div class="wrap"><div class="dn"><small>STAY</small>2<small style="display:inline;margin-left:8px;color:#fff">คืน</small></div><h1>Holiday Inn Beijing Daxing Movie Park by IHG</h1><div class="dt">โรงแรม 4 ดาว · ปักกิ่ง</div></div></section>';
-  h+='<div class="wrap block"><div class="cardl"><h3>ข้อมูลที่พัก</h3><ul><li>พักคืนวันที่ 5 และ 6 ธ.ค. (อาหารเช้าที่ห้องอาหารโรงแรมวันที่ 6 และ 7 ธ.ค.)</li><li>ห้องพักมาตรฐาน 2 ท่านต่อ 1 ห้องคู่</li><li>โรงแรมระดับ 4 ดาว ตามโปรแกรมระบุ “หรือเทียบเท่า”</li></ul></div>';
+  h+='<div class="wrap block"><div class="cardl"><h3>ข้อมูลที่พัก</h3><ul><li>พักคืนวันที่ 5 และ 6 ธ.ค. (อาหารเช้าที่ห้องอาหารโรงแรมวันที่ 6 และ 7 ธ.ค.)</li><li>ห้องพักมาตรฐาน 2 ท่านต่อ 1 ห้องคู่</li><li>โรงแรมระดับ 4 ดาว ตามโปรแกรมระบุ “หรือเทียบเท่า”</li><li>ที่อยู่: EAST, 2 Beixing Rd, Beijing, จีน 100162</li><li>โทรศัพท์: +86 10 6029 9777</li></ul></div>';
   h+='<div class="cardl"><h3>ควรรู้เกี่ยวกับห้องพัก</h3><ul><li>บริษัทขอห้อง Non-Smoking ทุกครั้ง แต่ที่จีนยังพบกลิ่นบุหรี่ได้ หากพบ แจ้งไกด์ท้องถิ่นเพื่อเปลี่ยนห้อง</li><li>มินิบาร์ราคาสูง ซื้อของจากข้างนอกมารับประทานในห้องได้</li><li>ระวังการใช้โทรศัพท์ในห้องและช่องทีวีแบบเสียเงิน จะต้องชำระเองตอนเช็กเอาต์</li><li>ไกด์ท้องถิ่นช่วยอธิบายการใช้ทีวี แอร์ เครื่องทำน้ำอุ่น และประสานงานเมื่อมีปัญหาได้</li></ul></div>';
   h+='<div class="stack"><img src="'+I("pg10_81")+'" alt="Holiday Inn Beijing Daxing Movie Park" loading="lazy" decoding="async"><img src="'+I("pg10_82")+'" alt="ล็อบบี้และห้องพัก" loading="lazy" decoding="async"><img src="'+I("pg10_83")+'" alt="ห้องอาหารเช้า" loading="lazy" decoding="async"></div></div>';
   return h+pn("hotel");
