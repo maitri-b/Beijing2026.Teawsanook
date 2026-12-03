@@ -276,7 +276,7 @@ function tlRoomsBind(){
 function tlAir(){
   var h='<div class="sec-k tlk">Tickets</div>';
   h+='<div class="cardl"><h3>ไฟล์ตั๋วเครื่องบิน</h3>';
-  if(TLD.tickets.length){h+='<ul class="tltk">'+TLD.tickets.map(function(t,i){return '<li><span>'+esc(t.name)+'<small>'+Math.max(1,Math.round(t.size/1024))+' KB</small></span><button type="button" class="btn sm dl" data-i="'+i+'">ดาวน์โหลด</button></li>'}).join("")+'</ul><div class="tlerr" id="dl-err" role="alert"></div>'}
+  if(TLD.tickets.length){h+='<ul class="tltk">'+TLD.tickets.map(function(t,i){return '<li><span>'+esc(t.label||t.name)+'<small>'+(t.tno?'ตั๋วเลข '+esc(t.tno)+' · ':'')+Math.max(1,Math.round(t.size/1024))+' KB</small></span><button type="button" class="btn sm dl" data-i="'+i+'">ดาวน์โหลด</button></li>'}).join("")+'</ul><div class="tlerr" id="dl-err" role="alert"></div>'}
   else h+='<p class="tlp" style="margin:6px 0 0">ยังไม่มีไฟล์ตั๋วในแอปนี้ ขอไฟล์ได้จากเจ้าหน้าที่เที่ยวสนุก ทราเวลเซ็นเตอร์</p>';
   h+='</div><div class="sec-k tlk" style="margin-top:26px">Flights</div>';
   TLD.flights.forEach(function(f){
@@ -300,9 +300,11 @@ function tlAirBind(){
 /* --- meals --- */
 function tlMeal(){
   var h='<div class="sec-k tlk">Meals</div>';
+  function row(lbl,txt,menu,note){
+    return '<div><dt>'+lbl+'</dt><dd>'+esc(txt)+(menu?'<ol class="tlmenu">'+menu.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol>':"")+(note?'<div class="tlmn">'+esc(note)+'</div>':"")+'</dd></div>'}
   TLD.meals.forEach(function(m){
-    h+='<div class="cardl tlmeal"><h3>'+esc(m.date)+'</h3><dl><div><dt>เช้า</dt><dd>'+esc(m.b)+'</dd></div><div><dt>กลางวัน</dt><dd>'+esc(m.l)+'</dd></div><div><dt>เย็น</dt><dd>'+esc(m.d)+'</dd></div></dl></div>'});
-  h+='<p class="tlsrc">ที่มา: ตารางโปรแกรม 4 วัน 2 คืนของ Land (รายการอาหาร เช้า-เที่ยง-ค่ำ) · เอกสาร Land ไม่ระบุชื่อภัตตาคารและเมนูของมื้อกลางวันวันที่ 5 ธ.ค.</p>';
+    h+='<div class="cardl tlmeal"><h3>'+esc(m.date)+'</h3><dl>'+row("เช้า",m.b)+row("กลางวัน",m.l,m.lm,m.ln)+row("เย็น",m.d,m.dm,m.dn)+'</dl></div>'});
+  h+='<p class="tlsrc">ที่มา: ตารางโปรแกรม 4 วัน 2 คืนของ Land (เช้า-เที่ยง-ค่ำ) และไฟล์ "MENU 19+1 แก้ใหม่แล้ว" ของ Land (เมนูมื้อกลางวันและเย็นวันที่ 5 ธ.ค. และมื้อกลางวันวันที่ 7 ธ.ค.) · เมนูอาหารเช้าไม่มีในไฟล์ Land</p>';
   return h;
 }
 /* --- travel & maps --- */
