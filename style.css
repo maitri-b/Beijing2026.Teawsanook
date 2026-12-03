@@ -227,3 +227,6 @@ noscript{display:block;padding:40px 20px;text-align:center}
 .wxr .rain{font-weight:600;color:var(--red-d)}
 .wxl{margin:12px 0 0!important}
 .cardl h4{font-weight:600;font-size:15px;margin:14px 0 2px}
+
+.c10{border-color:var(--red)}
+.tag10{display:inline-block;font-size:13px;font-weight:600;padding:5px 12px;margin-bottom:10px;background:var(--red);color:#fff;border-radius:99px}
