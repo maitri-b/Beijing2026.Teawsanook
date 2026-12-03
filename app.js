@@ -178,7 +178,8 @@ var TLD=null,TLKEY=null,TLTAB="rooms",TLSS="op26-064-tlp",TLRK="op26-064-tl-room
 function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 var TH_M=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
-function thd(iso){var a=iso.split("-");return (+a[2])+" "+TH_M[+a[1]-1]+" "+(+a[0]+543)}
+var EN_M=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+function thd(iso){var a=iso.split("-");return ("0"+a[2]).slice(-2)+" "+EN_M[+a[1]-1]+" "+a[0]}
 function ageAt(dob,ref){var d=dob.split("-").map(Number),r=ref.split("-").map(Number),a=r[0]-d[0];if(r[1]<d[1]||(r[1]==d[1]&&r[2]<d[2]))a--;return a}
 function plus6(iso){var a=iso.split("-").map(Number),m=a[1]-1+6,y=a[0]+Math.floor(m/12);m=m%12;var dd=Math.min(a[2],new Date(y,m+1,0).getDate());return y+"-"+("0"+(m+1)).slice(-2)+"-"+("0"+dd).slice(-2)}
 async function tlDecrypt(pass){
