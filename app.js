@@ -8,6 +8,7 @@ var ICON={
   arr:SV.replace('1.8','2')+'<path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   plane:SV.replace('1.8','1.7')+'<path d="M2 13l8-2-3-7h2l6 6 6-1c1 0 2 .8 2 1.5s-1 1.5-2 1.5l-6-1-6 6H7l3-7-8-2z"/></svg>',
   chk:SV+'<path d="M4 6l2 2 3-3.5M4 13l2 2 3-3.5M4 20l2 2 3-3.5M13 7h7M13 14h7M13 21h7" transform="translate(0 -2)"/></svg>',
+  lock:SV+'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
   star:SV+'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.8 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>'
 };
 function pics(list,mode){
@@ -57,10 +58,10 @@ var DAYS=[
 ]}
 ];
 var TITLE="ปักกิ่ง 4 วัน 2 คืน";
-var ORDER=["home","trip","day1","day2","day3","day4","hotel","prep","express","end"];
-var NAMES={home:"สารบัญ",trip:"ข้อมูลทริป",day1:"4 ธ.ค.",day2:"5 ธ.ค.",day3:"6 ธ.ค.",day4:"7 ธ.ค.",hotel:"ที่พัก",prep:"เตรียมตัว",express:"Express Pass",end:"ติดต่อทีมงาน"};
+var ORDER=["home","trip","day1","day2","day3","day4","hotel","prep","express","end","tl"];
+var NAMES={home:"สารบัญ",trip:"ข้อมูลทริป",day1:"4 ธ.ค.",day2:"5 ธ.ค.",day3:"6 ธ.ค.",day4:"7 ธ.ค.",hotel:"ที่พัก",prep:"เตรียมตัว",express:"Express Pass",end:"ติดต่อทีมงาน",tl:"TL Login"};
 function pn(id){
-  var i=ORDER.indexOf(id),p=ORDER[i-1],n=ORDER[i+1],h='<div class="wrap pn">';
+  var i=ORDER.indexOf(id),p=ORDER[i-1],n=ORDER[i+1]=="tl"?null:ORDER[i+1],h='<div class="wrap pn">';
   if(p)h+='<a class="btn ghost" href="#/'+p+'"><span><small>ก่อนหน้า</small>'+NAMES[p]+'</span></a>';
   if(n)h+='<a class="btn" href="#/'+n+'"><span><small>ถัดไป</small>'+NAMES[n]+'</span>'+ICON.arr+'</a>';
   return h+"</div>";
@@ -71,7 +72,7 @@ function dayPage(d){
   return h;
 }
 function home(){
-  var h='<section class="cover"><img class="bg" src="'+I("pg01_14")+'" alt=""><div class="cover-top"><div class="wrap"><span class="kick">4 – 7 DEC 2026</span><span class="kick">ทริปคุณนิติพันธุ์และเพื่อนๆ</span></div></div>';
+  var h='<section class="cover"><img class="bg" src="'+I("pg01_14")+'" alt=""><div class="cover-top"><div class="wrap"><div class="ktop"><span class="kick">4 – 7 DEC 2026</span><span class="kick">ทริปคุณนิติพันธุ์และเพื่อนๆ</span></div><a class="tlbtn" href="#/tl" aria-label="TL Login สำหรับหัวหน้าทัวร์">'+ICON.lock+'<span>TL Login</span></a></div></div>';
   h+='<div class="wrap"><div class="kick">BEIJING · 4 DAYS 2 NIGHTS</div><h1>ปักกิ่ง <em>4 วัน 2 คืน</em><br>กำแพงเมืองจีน · Universal</h1><p class="sub">พระราชวังต้องห้าม หอฟ้าเทียนถาน ซานลี่ถุน Universal Beijing Resort กำแพงเมืองจีนด่านจูหยงกวน และพระราชวังฤดูร้อน</p>';
   h+='<div class="facts"><span>4 – 7 ธ.ค. 2569</span><span>กรุงเทพฯ ⇄ ปักกิ่ง</span><span>Air China</span></div><a class="btn" href="#/trip">เริ่มดูข้อมูลทริป '+ICON.arr+'</a></div></section>';
   h+='<section class="toc"><div class="wrap"><div class="sec-k">Itinerary</div><h2 class="big">สารบัญการเดินทาง</h2><ul>';
@@ -154,7 +155,7 @@ function end(){
   +'<dl class="meta"><div><dt>วันเดินทาง</dt><dd>4 – 7 ธ.ค. 2569 · 4 วัน 2 คืน</dd></div><div><dt>สายการบิน</dt><dd>Air China · CA 980 / CA 979</dd></div><div><dt>ที่พัก</dt><dd>Holiday Inn Beijing Daxing Movie Park by IHG</dd></div><div><dt>ผู้ประสานงาน</dt><dd>โบ · <a href="tel:0816393791">081 639 3791</a></dd></div><div><dt>หัวหน้าทัวร์</dt><dd>ไมค์ · <a href="tel:0839048686">083 904 8686</a></dd></div></dl>'
   +'<div class="site">TEAWSANOOK.COM</div><a class="btn" style="margin-top:28px" href="#/home">กลับไปสารบัญ</a></div></section>';
 }
-var VIEWS={home:home,trip:trip,hotel:hotel,prep:prep,express:express,end:end,day1:function(){return dayPage(DAYS[0])},day2:function(){return dayPage(DAYS[1])},day3:function(){return dayPage(DAYS[2])},day4:function(){return dayPage(DAYS[3])}};
+var VIEWS={tl:function(){return '<div id="tl-root"></div>'},home:home,trip:trip,hotel:hotel,prep:prep,express:express,end:end,day1:function(){return dayPage(DAYS[0])},day2:function(){return dayPage(DAYS[1])},day3:function(){return dayPage(DAYS[2])},day4:function(){return dayPage(DAYS[3])}};
 var root=document.getElementById("app"),tabs=document.getElementById("tabs");
 ORDER.forEach(function(id){var s=document.createElement("div");s.className="page";s.id="pg-"+id;s.innerHTML=VIEWS[id]();root.appendChild(s)});
 var TAB=[["home",ICON.home,"สารบัญ"],["day1","<b>4</b>","4 ธ.ค."],["day2","<b>5</b>","5 ธ.ค."],["day3","<b>6</b>","6 ธ.ค."],["day4","<b>7</b>","7 ธ.ค."],["prep",ICON.chk,"เตรียมตัว"]];
@@ -165,11 +166,158 @@ document.addEventListener("change",function(e){var c=e.target;if(c.matches&&c.ma
 function route(){
   var id=(location.hash||"").replace(/^#\/?/,"")||"home";
   if(ORDER.indexOf(id)<0)id="home";
-  var tabId=({hotel:"day2",express:"day3",trip:"home",end:"home"})[id]||id;
+  var tabId=({hotel:"day2",express:"day3",trip:"home",end:"home",tl:"home"})[id]||id;
   Array.prototype.forEach.call(document.querySelectorAll(".page"),function(p){p.classList.toggle("on",p.id==="pg-"+id)});
   Array.prototype.forEach.call(tabs.querySelectorAll("a"),function(a){a.classList.toggle("on",a.getAttribute("data-t")===tabId);if(a.classList.contains("on"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   var tt=id=="home"?"ปักกิ่ง 4 วัน 2 คืน · 4-7 ธ.ค. 2569":NAMES[id]+" · ปักกิ่ง 4-7 ธ.ค.";
   document.title=tt;window.scrollTo(0,0);
+  if(id=="tl")tlShow();else tlHide();
+}
+/* ===== TL (Tour Leader) area: everything sits behind a 6-digit passcode; data is AES-GCM encrypted in tl-data.js ===== */
+var TLD=null,TLKEY=null,TLTAB="rooms",TLSS="op26-064-tlp",TLRK="op26-064-tl-rooms";
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+var TH_M=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+function thd(iso){var a=iso.split("-");return (+a[2])+" "+TH_M[+a[1]-1]+" "+(+a[0]+543)}
+function ageAt(dob,ref){var d=dob.split("-").map(Number),r=ref.split("-").map(Number),a=r[0]-d[0];if(r[1]<d[1]||(r[1]==d[1]&&r[2]<d[2]))a--;return a}
+function plus6(iso){var a=iso.split("-").map(Number),m=a[1]-1+6,y=a[0]+Math.floor(m/12);m=m%12;var dd=Math.min(a[2],new Date(y,m+1,0).getDate());return y+"-"+("0"+(m+1)).slice(-2)+"-"+("0"+dd).slice(-2)}
+async function tlDecrypt(pass){
+  if(!window.TLE)throw new Error("nodata");
+  if(!(window.crypto&&crypto.subtle))throw new Error("nocrypto");
+  var e=window.TLE,base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+  var key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(e.s),iterations:e.it,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(e.iv)},key,b64(e.ct));
+  TLD=JSON.parse(new TextDecoder().decode(pt));TLKEY=key;
+}
+function tlRoot(){return document.getElementById("tl-root")}
+function tlHide(){var r=tlRoot();if(r)r.innerHTML=""}
+async function tlShow(){
+  var r=tlRoot();if(!r)return;
+  if(!TLD){var sp=null;try{sp=sessionStorage.getItem(TLSS)}catch(x){}
+    if(sp){try{await tlDecrypt(sp)}catch(x){try{sessionStorage.removeItem(TLSS)}catch(y){}}}}
+  if(location.hash.replace(/^#\/?/,"")!=="tl")return;
+  if(TLD)tlRender();else tlGate("");
+}
+function tlGate(msg){
+  var r=tlRoot();
+  r.innerHTML='<div class="wrap block tlg"><a class="tlback" href="#/home">&#8249; กลับสารบัญ</a><div class="tllock">'+ICON.lock+'</div><div class="sec-k">Tour Leader</div><h2 class="big">TL Login</h2><p class="tlp">สำหรับหัวหน้าทัวร์ (Tour Leader) เท่านั้น กรุณาใส่รหัส 6 หลัก</p>'
+   +'<form id="tl-f" autocomplete="off"><input id="tl-pin" class="tlpin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" aria-label="รหัส 6 หลัก" placeholder="&bull; &bull; &bull; &bull; &bull; &bull;"><div class="tlerr" id="tl-err" role="alert">'+esc(msg)+'</div><button class="btn" type="submit" id="tl-go">เข้าสู่ระบบ</button></form></div>';
+  var f=document.getElementById("tl-f"),pin=document.getElementById("tl-pin"),err=document.getElementById("tl-err"),go=document.getElementById("tl-go");
+  f.addEventListener("submit",async function(ev){
+    ev.preventDefault();var v=pin.value.replace(/\D/g,"");
+    if(v.length!==6){err.textContent="กรุณาใส่รหัสให้ครบ 6 หลัก";return}
+    go.disabled=true;go.textContent="กำลังตรวจสอบ…";err.textContent="";
+    try{await tlDecrypt(v);try{sessionStorage.setItem(TLSS,v)}catch(x){}tlRender()}
+    catch(x){go.disabled=false;go.textContent="เข้าสู่ระบบ";pin.value="";
+      err.textContent=(x&&x.message=="nocrypto")?"เปิดแอปนี้ผ่านลิงก์ https เท่านั้นจึงจะใช้งานส่วน TL ได้":(x&&x.message=="nodata")?"ไม่พบข้อมูลส่วน TL":"รหัสไม่ถูกต้อง กรุณาลองใหม่";pin.focus()}
+  });
+  setTimeout(function(){try{pin.focus()}catch(x){}},50);
+}
+function tlOut(){TLD=null;TLKEY=null;try{sessionStorage.removeItem(TLSS)}catch(x){}tlGate("")}
+function rmGet(){try{return JSON.parse(localStorage.getItem(TLRK)||"{}")}catch(x){return {}}}
+function rmSet(o){try{localStorage.setItem(TLRK,JSON.stringify(o));return true}catch(x){return false}}
+function pById(id){return TLD.people.filter(function(p){return p.id===id})[0]}
+function tlRender(){
+  var r=tlRoot(),tabs=[["rooms","ห้องพัก"],["air","ตั๋ว/เที่ยวบิน"],["meal","อาหาร"],["go","เดินทาง/แผนที่"]];
+  var h='<div class="wrap block tl-top"><div class="tl-hd"><div><div class="sec-k">Tour Leader</div><h2 class="big">เครื่องมือ TL</h2></div><button class="btn ghost sm" id="tl-out" type="button">ออกจากระบบ</button></div>';
+  h+='<div class="tl-seg" role="tablist">'+tabs.map(function(t){return '<button type="button" role="tab" data-tt="'+t[0]+'" aria-selected="'+(t[0]===TLTAB)+'" class="'+(t[0]===TLTAB?"on":"")+'">'+t[1]+'</button>'}).join("")+'</div></div>';
+  h+='<div class="wrap tl-body">'+({rooms:tlRooms,air:tlAir,meal:tlMeal,go:tlGo})[TLTAB]()+'</div>';
+  r.innerHTML=h;
+  document.getElementById("tl-out").onclick=tlOut;
+  Array.prototype.forEach.call(r.querySelectorAll(".tl-seg button"),function(b){b.onclick=function(){TLTAB=b.getAttribute("data-tt");tlRender();window.scrollTo(0,0)}});
+  if(TLTAB==="rooms")tlRoomsBind();
+  if(TLTAB==="air")tlAirBind();
+}
+/* --- rooms --- */
+function pbadge(p){
+  var last=p.back===10?TLD.trip.end10:TLD.trip.end7,need=plus6(last),ok=p.exp>=need;
+  return '<span class="pb '+(ok?"ok":"bad")+'">'+(ok?"พาสปอร์ตผ่านเกณฑ์ 6 เดือน":"พาสปอร์ตเหลือไม่ถึง 6 เดือนหลังจบทริป")+'</span>';
+}
+function tlRooms(){
+  var rm=rmGet(),N=TLD.trip.nights,tot=0,filled=0;
+  TLD.rooms.forEach(function(x){N.forEach(function(n,i){tot++;if(rm["r"+x.id]&&rm["r"+x.id]["n"+i])filled++})});
+  var h='<div class="cardl tlsum"><div><b>'+TLD.rooms.length+'</b> ห้อง · <b>'+TLD.people.length+'</b> ท่าน (รวม TL) · กลับ 10 ธ.ค. <b>'+TLD.people.filter(function(p){return p.back===10}).length+'</b> ท่าน</div><div class="tlprog" id="tl-prog">บันทึกเลขห้องแล้ว '+filled+' / '+tot+' ช่อง</div><button class="btn sm" type="button" id="tl-copy">คัดลอกสรุปเลขห้อง</button><div class="tlhint">เลขห้องเก็บในเครื่องนี้เท่านั้น (ไม่ส่งออกอินเทอร์เน็ต) กดคัดลอกแล้วส่งเข้า LINE เพื่อสำรองข้อมูล</div></div>';
+  TLD.rooms.forEach(function(x){
+    var v=rm["r"+x.id]||{};
+    h+='<div class="cardl tlroom"><div class="tlrh"><span class="tlrn">ห้อง '+x.id+'</span><span class="tlrt">'+esc(x.type)+'</span>'+(x.note?'<span class="tlrq">'+esc(x.note)+'</span>':"")+'</div>';
+    h+='<div class="tlnum">'+N.map(function(n,i){return '<label><small>คืน '+esc(n)+' · เลขห้อง</small><input type="text" class="rn" data-r="'+x.id+'" data-n="'+i+'" value="'+esc(v["n"+i]||"")+'" maxlength="10" inputmode="text" autocomplete="off" placeholder="เช่น 1208"></label>'}).join("")+'</div>';
+    if(N.length>1)h+='<button type="button" class="tlsame" data-r="'+x.id+'">คืนถัดไปใช้ห้องเดียวกับคืนแรก</button>';
+    h+='<ul class="tlpp">';
+    x.members.forEach(function(id){var p=pById(id);
+      h+='<li><div class="pn1">'+esc(p.th)+(p.id===20?' <span class="tltl">TL</span>':"")+'</div><div class="pn2">'+esc(p.title+" "+p.en+" "+p.sn)+' · อายุ '+ageAt(p.dob,TLD.trip.start)+' ปี · กลับ '+p.back+' ธ.ค.</div>'
+       +'<dl class="pp"><div><dt>เลขพาสปอร์ต</dt><dd>'+esc(p.pp)+'</dd></div><div><dt>วันเกิด</dt><dd>'+thd(p.dob)+'</dd></div><div><dt>ออกให้เมื่อ</dt><dd>'+thd(p.issue)+'</dd></div><div><dt>หมดอายุ</dt><dd>'+thd(p.exp)+'</dd></div></dl>'+pbadge(p)+'</li>'});
+    h+='</ul></div>';
+  });
+  h+='<p class="tlsrc">ที่มา: การจัดห้องจากไฟล์รายชื่อส่งแลนด์ (ประเภทห้อง) · ข้อมูลพาสปอร์ตจากไฟล์ Namelist · เกณฑ์ตรวจ: หมดอายุหลังวันสุดท้ายของทริปอย่างน้อย 6 เดือน</p>';
+  return h;
+}
+function tlRoomsBind(){
+  var root=tlRoot();
+  function upd(){var rm=rmGet(),f=0,t=0;TLD.rooms.forEach(function(x){TLD.trip.nights.forEach(function(n,i){t++;if(rm["r"+x.id]&&rm["r"+x.id]["n"+i])f++})});var e=document.getElementById("tl-prog");if(e)e.textContent="บันทึกเลขห้องแล้ว "+f+" / "+t+" ช่อง"}
+  Array.prototype.forEach.call(root.querySelectorAll("input.rn"),function(inp){
+    inp.addEventListener("input",function(){var rm=rmGet(),k="r"+inp.getAttribute("data-r");rm[k]=rm[k]||{};rm[k]["n"+inp.getAttribute("data-n")]=inp.value.trim();rmSet(rm);upd()});
+  });
+  Array.prototype.forEach.call(root.querySelectorAll(".tlsame"),function(b){b.onclick=function(){
+    var id=b.getAttribute("data-r"),ins=root.querySelectorAll('input.rn[data-r="'+id+'"]');
+    if(ins.length>1&&ins[0].value){for(var i=1;i<ins.length;i++){ins[i].value=ins[0].value;ins[i].dispatchEvent(new Event("input"))}}}});
+  document.getElementById("tl-copy").onclick=function(){
+    var rm=rmGet(),L=["สรุปเลขห้อง "+TLD.trip.hotel];
+    TLD.rooms.forEach(function(x){var v=rm["r"+x.id]||{};
+      L.push("");L.push("ห้อง "+x.id+" ("+x.type+") "+x.members.map(function(id){return pById(id).th}).join(", "));
+      L.push("  "+TLD.trip.nights.map(function(n,i){return n+": "+(v["n"+i]||"-")}).join("  |  "))});
+    var txt=L.join("\n"),btn=this;
+    function done(ok){btn.textContent=ok?"คัดลอกแล้ว ✓":"คัดลอกไม่สำเร็จ ลองกดค้างที่ข้อความ";setTimeout(function(){btn.textContent="คัดลอกสรุปเลขห้อง"},2200)}
+    function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(x){}document.body.removeChild(ta);done(ok)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true)},function(){fb()})}else fb();
+  };
+}
+/* --- flights & tickets --- */
+function tlAir(){
+  var h='<div class="sec-k tlk">Tickets</div>';
+  h+='<div class="cardl"><h3>ไฟล์ตั๋วเครื่องบิน</h3>';
+  if(TLD.tickets.length){h+='<ul class="tltk">'+TLD.tickets.map(function(t,i){return '<li><span>'+esc(t.name)+'<small>'+Math.max(1,Math.round(t.size/1024))+' KB</small></span><button type="button" class="btn sm dl" data-i="'+i+'">ดาวน์โหลด</button></li>'}).join("")+'</ul><div class="tlerr" id="dl-err" role="alert"></div>'}
+  else h+='<p class="tlp" style="margin:6px 0 0">ยังไม่มีไฟล์ตั๋วในแอปนี้ ขอไฟล์ได้จากเจ้าหน้าที่เที่ยวสนุก ทราเวลเซ็นเตอร์</p>';
+  h+='</div><div class="sec-k tlk" style="margin-top:26px">Flights</div>';
+  TLD.flights.forEach(function(f){
+    var who=TLD.people.filter(function(p){return f.who==="all"||p.back===f.who});
+    h+='<div class="cardl"><div class="fn">'+esc(f.no)+' · '+esc(f.date)+'</div><div class="tlfl"><div><small>ออก</small>'+esc(f.dep)+'</div><div><small>ถึง</small>'+esc(f.arr)+'</div></div>';
+    h+='<table class="tlseat"><thead><tr><th>ผู้เดินทาง</th><th>ที่นั่ง</th></tr></thead><tbody>'+who.map(function(p){return '<tr><td>'+esc(p.th)+'</td><td>'+esc(p[f.seat]||"-")+'</td></tr>'}).join("")+'</tbody></table>';
+    h+='<div class="tlsrc">'+who.length+' ท่าน · ที่มา: '+esc(f.src)+'</div></div>';
+  });
+  return h;
+}
+function tlAirBind(){
+  Array.prototype.forEach.call(tlRoot().querySelectorAll(".dl"),function(b){b.onclick=async function(){
+    var t=TLD.tickets[+b.getAttribute("data-i")],er=document.getElementById("dl-err"),old=b.textContent;er.textContent="";b.disabled=true;b.textContent="กำลังเตรียมไฟล์…";
+    try{var res=await fetch(t.file,{cache:"no-store"});if(!res.ok)throw new Error("http");var buf=new Uint8Array(await res.arrayBuffer());
+      var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},TLKEY,buf.slice(12));
+      var url=URL.createObjectURL(new Blob([pt],{type:t.mime})),a=document.createElement("a");a.href=url;a.download=t.name;document.body.appendChild(a);a.click();document.body.removeChild(a);
+      setTimeout(function(){URL.revokeObjectURL(url)},60000)}
+    catch(x){er.textContent="ดาวน์โหลดไม่สำเร็จ กรุณาลองใหม่"}
+    b.disabled=false;b.textContent=old}});
+}
+/* --- meals --- */
+function tlMeal(){
+  var h='<div class="sec-k tlk">Meals</div>';
+  TLD.meals.forEach(function(m){
+    h+='<div class="cardl tlmeal"><h3>'+esc(m.date)+'</h3><dl><div><dt>เช้า</dt><dd>'+esc(m.b)+'</dd></div><div><dt>กลางวัน</dt><dd>'+esc(m.l)+'</dd></div><div><dt>เย็น</dt><dd>'+esc(m.d)+'</dd></div></dl></div>'});
+  h+='<p class="tlsrc">ที่มา: ตารางโปรแกรม 4 วัน 2 คืนของ Land (รายการอาหาร เช้า-เที่ยง-ค่ำ) · เอกสาร Land ไม่ระบุชื่อภัตตาคารและเมนูของมื้อกลางวันวันที่ 5 ธ.ค.</p>';
+  return h;
+}
+/* --- travel & maps --- */
+function tlGo(){
+  var S=TLD.stops,h='<div class="sec-k tlk">Daily route</div>';
+  TLD.travel.forEach(function(d){
+    var tot=d.legs.reduce(function(a,l){return a+l.min},0),km=d.legs.reduce(function(a,l){return a+l.km},0);
+    h+='<div class="cardl tlday"><div class="fn">DAY '+d.n+' · '+esc(d.date)+'</div><div class="tlsm">ขับรถรวมประมาณ <b>'+tot+' นาที</b> ('+km.toFixed(1)+' กม.)</div><ol class="tlstops">';
+    d.stops.forEach(function(k,i){var s=S[k];
+      h+='<li><div class="tls"><b>'+esc(s.name)+'</b><span class="tlmap"><a href="'+esc(s.g)+'" target="_blank" rel="noopener">Google Maps</a>'+(s.a?'<a href="'+esc(s.a)+'" target="_blank" rel="noopener">高德 Amap</a>':"")+'</span></div>';
+      if(d.legs[i])h+='<div class="tlleg">&darr; ขับรถประมาณ '+d.legs[i].min+' นาที · '+d.legs[i].km.toFixed(1)+' กม.</div>';
+      h+='</li>'});
+    h+='</ol>'+(d.note?'<div class="note">'+esc(d.note)+'</div>':"")+'</div>';
+  });
+  h+='<p class="tlsrc">เวลาเดินทางคำนวณจากเส้นทางขับรถบนแผนที่ OpenStreetMap (OSRM) เมื่อ 4 ธ.ค. 2569 เป็นเวลาขับรถปกติ ไม่รวมรถติด การจอด และเวลาเดินเข้าจุดชม · เอกสาร Land ไม่ได้ระบุเวลาเดินทางระหว่างจุด · พิกัดโรงแรมใช้ STARPARK Beijing ซึ่ง IHG ระบุว่าเป็นที่ตั้งของโรงแรม (ที่อยู่ 2 Beixing Road) · ในประเทศจีน Google Maps อาจใช้ไม่ได้ ให้ใช้ลิงก์ 高德 (Amap) แทน</p>';
+  return h;
 }
 var lb=document.createElement("div");lb.className="lb";lb.hidden=true;lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-label","ดูรูปขยาย");
 lb.innerHTML='<button class="lb-x" aria-label="ปิด">&times;</button><button class="lb-p" aria-label="รูปก่อนหน้า">&#8249;</button><img alt=""><button class="lb-n" aria-label="รูปถัดไป">&#8250;</button><div class="lb-c"></div>';
