@@ -264,7 +264,7 @@ function tlRoomsBind(){
   document.getElementById("tl-copy").onclick=function(){
     var rm=rmGet(),L=["สรุปเลขห้อง "+TLD.trip.hotel];
     TLD.rooms.forEach(function(x){var v=rm["r"+x.id]||{};
-      L.push("");L.push("ห้อง "+x.id+" ("+x.type+") "+x.members.map(function(id){return pById(id).th}).join(", "));
+      L.push("");L.push("ห้อง "+x.id+" ("+x.type+") "+x.members.map(function(id){return pById(id).th.replace(/^(นางสาว|นาง|นาย|น\.ส\.)\s*/,"คุณ")}).join(", "));
       var N=TLD.trip.nights,vals=N.map(function(n,i){return v["n"+i]||""});
       var same=vals.length>1&&vals[0]&&vals.every(function(x){return x===vals[0]});
       L.push(same?"  เลขห้อง "+vals[0]+" (พักห้องเดิมทุกคืน: "+N.join(", ")+")":"  "+N.map(function(n,i){return n+": "+(vals[i]||"-")}).join("  |  "))});
