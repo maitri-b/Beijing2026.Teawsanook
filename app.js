@@ -82,7 +82,14 @@ function home(){
   h+='<li><a href="#/prep"><span class="no"><small>PREP</small>'+ICON.chk.replace("<svg","<svg style=\"width:30px;height:30px\"")+'</span><span class="t">เตรียมตัวก่อนเดินทาง</span><span class="d">เช็กลิสต์ · เด็กเดินทางออกนอกประเทศ · ของห้ามเข้าจีน · อากาศ · เงิน · ซิม</span><span class="ar">'+ICON.arr+'</span></a></li>';
   h+='<li><a href="#/express"><span class="no"><small>RIDES</small>'+ICON.star.replace("<svg","<svg style=\"width:30px;height:30px\"")+'</span><span class="t">Universal Express Pass</span><span class="d">วิธีใช้บัตรและรายการเครื่องเล่น</span><span class="ar">'+ICON.arr+'</span></a></li>';
   h+='</ul></div></section>';
+  h+=roster();
   return h;
+}
+var ROSTER=[[1,"คุณบุญชัย พานิชการ"],[2,"คุณเรือนวรา พานิชการ"],[3,"คุณชาญวิทย์ พรภัทรารัตน์"],[4,"คุณฟ้ากำหนด หัตถพันธุ์"],[5,"ด.ช. นภภัค พรภัทรารัตน์"],[6,"ด.ช. นภปภัช พรภัทรารัตน์"],[7,"คุณนิติพันธุ์ ณ พัทลุง"],[8,"คุณพิมพ์พรรณ ณ พัทลุง"],[9,"คุณกฤตภาส ณ พัทลุง"],[10,"คุณวิเชียร บุษยบัณฑูร"],[11,"คุณกุสุมา บุษยบัณฑูร"],[12,"คุณสถาพร คูประทุมศิริ"],[13,"คุณภูมิภัทร คูประทุมศิริ"],[14,"คุณศิริสิน จันทร์รุ่งอุทัย"],[15,"คุณจีระณี จันทร์รุ่งอุทัย"],[16,"คุณศิริจิรา จันทร์รุ่งอุทัย"],[17,"คุณสุพจน์ ธรรมาจารย์จรัส"],[18,"คุณเจนจิรา จารุจิต"],[19,"ด.ญ. ณัทชณิชา ธรรมาจารย์จรัส"],[20,"คุณไมตรี บุญกิจรุ่งไพศาล"]];
+function roster(){
+  var h='<section class="roster"><div class="wrap"><div class="sec-k">Travellers</div><h2 class="big">ทำเนียบผู้ร่วมเดินทาง</h2><p class="rnote">เลข Tag เป็นเลขเดียวกับ Tag กระเป๋า</p><ol class="rl">';
+  ROSTER.forEach(function(r){h+='<li><span class="rtag">'+r[0]+'</span><span class="rname">'+r[1]+(r[0]===20?' <em>หัวหน้าทัวร์</em>':'')+'</span></li>'});
+  return h+'</ol></div></section>';
 }
 function trip(){
   var h='<div class="wrap block"><div class="sec-k">Trip info</div><h2 class="big">ข้อมูลทริป</h2>';
