@@ -265,7 +265,9 @@ function tlRoomsBind(){
     var rm=rmGet(),L=["สรุปเลขห้อง "+TLD.trip.hotel];
     TLD.rooms.forEach(function(x){var v=rm["r"+x.id]||{};
       L.push("");L.push("ห้อง "+x.id+" ("+x.type+") "+x.members.map(function(id){return pById(id).th}).join(", "));
-      L.push("  "+TLD.trip.nights.map(function(n,i){return n+": "+(v["n"+i]||"-")}).join("  |  "))});
+      var N=TLD.trip.nights,vals=N.map(function(n,i){return v["n"+i]||""});
+      var same=vals.length>1&&vals[0]&&vals.every(function(x){return x===vals[0]});
+      L.push(same?"  เลขห้อง "+vals[0]+" (พักห้องเดิมทุกคืน: "+N.join(", ")+")":"  "+N.map(function(n,i){return n+": "+(vals[i]||"-")}).join("  |  "))});
     var txt=L.join("\n"),btn=this;
     function done(ok){btn.textContent=ok?"คัดลอกแล้ว ✓":"คัดลอกไม่สำเร็จ ลองกดค้างที่ข้อความ";setTimeout(function(){btn.textContent="คัดลอกสรุปเลขห้อง"},2200)}
     function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(x){}document.body.removeChild(ta);done(ok)}
