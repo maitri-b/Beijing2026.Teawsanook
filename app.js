@@ -87,9 +87,9 @@ function home(){
 function trip(){
   var h='<div class="wrap block"><div class="sec-k">Trip info</div><h2 class="big">ข้อมูลทริป</h2>';
   h+='<div class="meet"><div class="mk">นัดพบกันเวลา</div><div class="mt">22:00 น.</div><div class="md">วันศุกร์ที่ 4 ธ.ค. 2569</div><div class="mp"><b>สนามบินสุวรรณภูมิ (BKK)</b><span>อาคารผู้โดยสารระหว่างประเทศ ชั้น 4 ประตูทางเข้าเคาน์เตอร์ Air China (แอร์ไชน่าลิมิเต็ด)</span></div></div>';
-  h+='<div class="cardl"><div class="fn">เที่ยวบินขาไป · CA 980</div><div class="flight"><div><b>01:30</b><span>สุวรรณภูมิ (BKK)<br>5 ธ.ค.</span></div><div class="mid">'+ICON.plane+'</div><div><b>07:10</b><span>สนามบินปักกิ่ง (PEK)<br>5 ธ.ค. เวลาจีน</span></div></div></div>';
-  h+='<div class="cardl"><div class="fn">เที่ยวบินขากลับ · CA 979</div><div class="flight"><div><b>20:00</b><span>สนามบินปักกิ่ง (PEK)<br>7 ธ.ค.</span></div><div class="mid">'+ICON.plane+'</div><div><b>00:10</b><span>สุวรรณภูมิ (BKK)<br>8 ธ.ค.</span></div></div></div>';
-  h+='<div class="cardl c10"><span class="tag10">เฉพาะท่านที่เดินทางกลับวันที่ 10 ธ.ค.</span><div class="fn">เที่ยวบินขากลับวันที่ 10 ธ.ค. · CA 959</div><div class="flight"><div><b>14:00</b><span>สนามบินปักกิ่ง (PEK) อาคาร 3<br>10 ธ.ค.</span></div><div class="mid">'+ICON.plane+'</div><div><b>18:05</b><span>สุวรรณภูมิ (BKK)<br>10 ธ.ค.</span></div></div><p style="margin-top:12px;font-size:14.5px">สำหรับท่านที่เดินทางกลับวันที่ 10 ธ.ค. เท่านั้น สายการบิน Air China ใช้เวลาบินประมาณ 5 ชั่วโมง 5 นาที บินตรง ท่านที่เดินทางกลับวันที่ 7 ธ.ค. ใช้เที่ยวบิน CA 979 ตามรายการด้านบน</p></div>';
+  h+='<div class="cardl"><div class="fn">เที่ยวบินขาไป · CA 980</div><div class="flight"><div><b>01:30</b><span>สุวรรณภูมิ (BKK)<br>5 ธ.ค.</span></div><div class="mid">'+ICON.plane+'<span class="dur">บินประมาณ<br>4 ชม. 40 นาที</span></div><div><b>07:10</b><span>สนามบินปักกิ่ง (PEK)<br>5 ธ.ค. เวลาจีน</span></div></div></div>';
+  h+='<div class="cardl"><div class="fn">เที่ยวบินขากลับ · CA 979</div><div class="flight"><div><b>20:00</b><span>สนามบินปักกิ่ง (PEK)<br>7 ธ.ค.</span></div><div class="mid">'+ICON.plane+'<span class="dur">บินประมาณ<br>5 ชม. 10 นาที</span></div><div><b>00:10</b><span>สุวรรณภูมิ (BKK)<br>8 ธ.ค.</span></div></div></div>';
+  h+='<div class="cardl c10"><span class="tag10">เฉพาะท่านที่เดินทางกลับวันที่ 10 ธ.ค.</span><div class="fn">เที่ยวบินขากลับวันที่ 10 ธ.ค. · CA 959</div><div class="flight"><div><b>14:00</b><span>สนามบินปักกิ่ง (PEK) อาคาร 3<br>10 ธ.ค.</span></div><div class="mid">'+ICON.plane+'<span class="dur">บินประมาณ<br>5 ชม. 5 นาที</span></div><div><b>18:05</b><span>สุวรรณภูมิ (BKK)<br>10 ธ.ค.</span></div></div><p style="margin-top:12px;font-size:14.5px">สำหรับท่านที่เดินทางกลับวันที่ 10 ธ.ค. เท่านั้น สายการบิน Air China ใช้เวลาบินประมาณ 5 ชั่วโมง 5 นาที บินตรง ท่านที่เดินทางกลับวันที่ 7 ธ.ค. ใช้เที่ยวบิน CA 979 ตามรายการด้านบน</p></div>';
   h+='<div class="cardl"><h3>ในโปรแกรมนี้รวม</h3><ul><li>ตั๋วเครื่องบิน กรุงเทพฯ – ปักกิ่ง – กรุงเทพฯ พร้อมภาษีสนามบินตามรายการ</li><li>ค่าพาหนะ อาหารและเครื่องดื่มตามรายการ ค่าเข้าชมสถานที่ตามรายการ</li><li>สัมภาระโหลด 1 ชิ้น ไม่เกิน 23 กก. และถือขึ้นเครื่องไม่เกิน 5 กก.</li><li>ประกันอุบัติเหตุระหว่างเดินทาง วงเงินท่านละ 3,000,000 บาท ค่ารักษาพยาบาลจากอุบัติเหตุ 500,000 บาท ตามเงื่อนไขกรมธรรม์</li><li>ทิปมัคคุเทศก์ท้องถิ่นและพนักงานขับรถ</li></ul></div>';
   h+='<div class="cardl"><h3>ไม่รวม</h3><ul><li>ค่าใช้จ่ายส่วนตัว เช่น โทรศัพท์ อาหารและเครื่องดื่มนอกรายการ</li><li>ค่าน้ำหนักสัมภาระส่วนที่เกินที่สายการบินกำหนด</li><li>ทิปหัวหน้าทัวร์ ตามความพึงพอใจ</li></ul></div>';
   h+='<div class="cardl"><h3>ผู้ประสานงานและหัวหน้าทัวร์</h3><div class="ct"><div><span>ผู้ประสานงานการเดินทาง</span><b>โบ</b></div><a class="btn" href="tel:0816393791">081 639 3791</a></div><div class="ct"><div><span>หัวหน้าทัวร์</span><b>ไมค์</b></div><a class="btn" href="tel:0839048686">083 904 8686</a></div></div>';
@@ -231,7 +231,7 @@ function tlRender(){
   if(TLTAB==="air")tlAirBind();
 }
 /* --- rooms --- */
-var TLPK="op26-064-tl-pool",TLHK="op26-064-tl-hotel",TLOPEN={},TLINC=true,TYPES=["Single","Double","Twin","Triple"];
+var TLPK="op26-064-tl-pool",TLHK="op26-064-tl-hotel",TLOPEN={},TLINC=true,TYPES=["Single","Double","Twin","Triple","Family","Suite"];
 function jget(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(x){return {}}}
 function jset(k,o){try{localStorage.setItem(k,JSON.stringify(o));return true}catch(x){return false}}
 function pbadge(p){
@@ -252,17 +252,17 @@ function parseNums(txt){
 }
 function infoLines(st){
   var h=jget(TLHK)[st.id]||{},L=[];
-  if(h.ssid||h.pw)L.push("Wi-Fi: "+(h.ssid||"-")+(h.pw?" | รหัสผ่าน: "+h.pw:""));
-  if(h.bfp||h.bft)L.push("ห้องอาหารเช้า: "+[h.bfp,h.bft?"เปิด "+h.bft:""].filter(Boolean).join(" · "));
-  if(h.op)L.push("โทรหาโอเปอเรเตอร์: กด "+h.op);
-  if(h.r2r)L.push("โทรห้องต่อห้อง (Room to Room): กด "+h.r2r);
-  if(h.note)L.push("หมายเหตุ: "+h.note);
+  if(h.ssid||h.pw)L.push("\uD83D\uDCF6 Wifi: "+(h.ssid||"-")+(h.pw?" | รหัสผ่าน: "+h.pw:""));
+  if(h.bfp||h.bft)L.push("\uD83C\uDF73 ห้องอาหารเช้า: "+[h.bfp,h.bft?"เปิด "+h.bft:""].filter(Boolean).join(" · "));
+  if(h.op)L.push("\u260E\uFE0F โอเปอเรเตอร์ กด "+h.op);
+  if(h.r2r)L.push("\uD83D\uDCDE Room to Room กด "+h.r2r);
+  if(h.note)L.push("\uD83D\uDCDD "+h.note);
   return L;
 }
 function infoForm(st){
   var h=jget(TLHK)[st.id]||{};
   function f(k,l,ph){return '<label><small>'+l+'</small><input type="text" class="hi" data-s="'+st.id+'" data-k="'+k+'" value="'+esc(h[k]||"")+'" placeholder="'+esc(ph||"")+'" autocomplete="off" autocapitalize="off"></label>'}
-  return '<div class="tlhf">'+f("ssid","ชื่อ Wi-Fi")+f("pw","รหัสผ่าน Wi-Fi")+f("bfp","ห้องอาหารเช้า (ชื่อ/ชั้น)","เช่น ชั้น 2")+f("bft","เวลาเปิด-ปิด","เช่น 06:30-10:00")+f("op","โทรหาโอเปอเรเตอร์ กด","เช่น 0 หรือ 9")+f("r2r","โทรห้องต่อห้อง (Room to Room) กด","เช่น 8 + เลขห้อง")
+  return '<div class="tlhf">'+f("ssid","ชื่อ Wi-Fi")+f("pw","รหัสผ่าน Wi-Fi")+f("bfp","ห้องอาหารเช้า (ชื่อ/ชั้น)","เช่น ชั้น 2")+f("bft","เวลาเปิด-ปิด","เช่น 06:30-10:00")+f("op","โทรหาโอเปอเรเตอร์ กด","เช่น 0 หรือ 9")+f("r2r","Room to Room กด","เช่น 8 + เลขห้อง")
    +'<label class="wide"><small>หมายเหตุอื่นๆ</small><textarea class="hi" data-s="'+st.id+'" data-k="note" rows="2">'+esc(h.note||"")+'</textarea></label></div>';
 }
 function poolPanel(st){
@@ -340,7 +340,6 @@ function tlRoomsBind(){
         if(!ex){pool[x.type]=(pool[x.type]||[]).concat([val]);poolSave(st,pool)}
       }
       tlAssign(rid,i,val);
-      if(val&&i===0&&TLD.trip.nights.length>1){var rm=rmGet(),r=rm["r"+rid]||{};if(!r.n1&&!(usedOn(1)[val]||[]).length)tlAssign(rid,1,val)}
       tlRedraw();
     });
   });
@@ -364,13 +363,13 @@ function tlRoomsBind(){
   document.getElementById("tl-copy").onclick=function(){
     var rm=rmGet(),L=[],N=TLD.trip.nights;
     TLD.trip.stays.forEach(function(st,si){
-      if(si)L.push("");L.push("สรุปเลขห้อง "+st.name);
-      var il=TLINC?infoLines(st):[];if(il.length){L.push("");il.forEach(function(l){L.push(l)})}
+      if(si)L.push("");L.push("สรุปเลขห้อง "+st.name);L.push("วันที่เข้าพัก "+st.checkin);L.push("วันที่ออก "+st.checkout);
+      var il=TLINC?infoLines(st):[];if(il.length){L.push("");L.push("ข้อมูลบริการในโรงแรม");il.forEach(function(l){L.push(l)})}
       TLD.rooms.forEach(function(x){var v=rm["r"+x.id]||{};
         L.push("");L.push("ห้อง "+x.id+" ("+x.type+") "+x.members.map(function(id){return pById(id).th.replace(/^(นางสาว|นาง|นาย|น\.ส\.)\s*/,"คุณ")}).join(", "));
         var ns=st.nights.map(function(i){return {n:N[i],v:v["n"+i]||""}});
-        var same=ns.length>1&&ns[0].v&&ns.every(function(q){return q.v===ns[0].v});
-        L.push(same?"  เลขห้อง "+ns[0].v+" (พักห้องเดิมทุกคืน: "+ns.map(function(q){return q.n}).join(", ")+")":"  "+ns.map(function(q){return q.n+": "+(q.v||"-")}).join("  |  "))});
+        var same=ns.every(function(q){return q.v===ns[0].v});
+        L.push(same?"  เลขห้อง "+(ns[0].v||"-"):"  "+ns.map(function(q){return q.n+": "+(q.v||"-")}).join("  |  "))});
     });
     var txt=L.join("\n"),btn=this;
     function done(ok){btn.textContent=ok?"คัดลอกแล้ว ✓":"คัดลอกไม่สำเร็จ ลองกดค้างที่ข้อความ";setTimeout(function(){btn.textContent="คัดลอกสรุปเลขห้อง"},2200)}
