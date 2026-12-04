@@ -304,7 +304,7 @@ function tlMeal(){
     return '<div><dt>'+lbl+'</dt><dd>'+esc(txt)+(menu?'<ol class="tlmenu">'+menu.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol>':"")+(note?'<div class="tlmn">'+esc(note)+'</div>':"")+'</dd></div>'}
   TLD.meals.forEach(function(m){
     h+='<div class="cardl tlmeal"><h3>'+esc(m.date)+'</h3><dl>'+row("เช้า",m.b)+row("กลางวัน",m.l,m.lm,m.ln)+row("เย็น",m.d,m.dm,m.dn)+'</dl></div>'});
-  h+='<p class="tlsrc">ที่มา: ตารางโปรแกรม 4 วัน 2 คืนของ Land (เช้า-เที่ยง-ค่ำ) และไฟล์ "MENU 19+1 แก้ใหม่แล้ว" ของ Land (เมนูมื้อกลางวันและเย็นวันที่ 5 ธ.ค. และมื้อกลางวันวันที่ 7 ธ.ค.) · เมนูอาหารเช้าไม่มีในไฟล์ Land</p>';
+  h+='<p class="tlsrc">ที่มา: ตารางโปรแกรม 4 วัน 2 คืนของ Land (เช้า-เที่ยง-ค่ำ) และไฟล์ "041226 MENU UPGRADE 19+1" ของ Land (มื้อกลางวันและเย็นวันที่ 5 ธ.ค. และมื้อกลางวันวันที่ 7 ธ.ค.) · เมนูอาหารเช้าไม่มีในไฟล์ Land</p>';
   return h;
 }
 /* --- travel & maps --- */
