@@ -309,3 +309,34 @@ noscript{display:block;padding:40px 20px;text-align:center}
 .tlmenu{margin:6px 0 0;padding-left:20px;font-size:14px;color:#34332f}
 .tlmenu li{margin:2px 0}
 .tlmn{margin-top:8px;font-size:12.5px;padding:8px 10px;border-left:3px solid var(--red);background:var(--paper);border-radius:0 8px 8px 0;color:#34332f}
+.tlfold{margin-bottom:10px;padding:0}
+.tlfold>summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:600;font-size:16px;display:flex;flex-direction:column;gap:2px}
+.tlfold>summary::-webkit-details-marker{display:none}
+.tlfold>summary::after{content:"+";position:absolute;right:18px;font-size:22px;color:var(--red)}
+.tlfold{position:relative}
+.tlfold[open]>summary::after{content:"\2212"}
+.tlfold>summary small{font-weight:300;font-size:13px;color:var(--mute);padding-right:26px}
+.tlfold>*:not(summary){margin-left:18px;margin-right:18px}
+.tlfold>*:last-child{margin-bottom:18px}
+.tlhf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tlhf label{display:block;min-width:0}.tlhf .wide{grid-column:1/3}
+.tlhf small,.tladd+.tlerr{font-size:12px;color:var(--mute)}
+.tlhf small{display:block;margin-bottom:3px}
+.tlhf input,.tlhf textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 12px;font-family:var(--font);font-size:15px;color:var(--ink)}
+.tlhf input{height:46px}
+.tladd{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:8px;align-items:center}
+.tladd select,.tladd input{height:46px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:0 10px;font-family:var(--font);font-size:15px;min-width:0;width:100%}
+.tlpt{margin-top:14px}
+.tlpth{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:6px}
+.tlpth span{color:var(--mute);font-size:12.5px;text-align:right}
+.tlpth span.low{color:var(--red-d);font-weight:600}
+.tlchips{display:flex;flex-wrap:wrap;gap:6px}
+.tlchip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 6px 0 12px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:15px;font-weight:600}
+.tlchip small{font-size:11px;font-weight:400;color:var(--mute)}
+.tlchip.used{text-decoration:line-through;opacity:.5;padding:0 12px}
+.tlchip.used small{text-decoration:none}
+.tlchip button{width:30px;height:30px;border:0;border-radius:50%;background:transparent;font-size:20px;line-height:1;color:var(--mute);cursor:pointer}
+.tlnum select{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:0 10px;font-family:var(--font);font-size:18px;font-weight:600;color:var(--ink)}
+.tlwarn{margin-top:6px;font-size:12.5px;color:var(--red-d);line-height:1.4}
+.tlinc{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink)}
+.tlinc input{margin-top:5px;width:18px;height:18px;flex:none}
