@@ -30,8 +30,8 @@ function item(o){
   return h+'</div>';
 }
 var DAYS=[
-{n:1,dow:"ศุกร์",date:"4 ธ.ค. 2569",hero:null,title:"นัดพร้อมที่สนามบิน · ออกเดินทางสู่ปักกิ่ง",toc:"นัดพร้อม 22:00 · CA 980 ออก 01:30",items:[
- {time:"22:00",name:"นัดพร้อมที่สนามบินสุวรรณภูมิ",p:["อาคารผู้โดยสารระหว่างประเทศ ชั้น 4 ประตูทางเข้าเคาน์เตอร์สายการบิน Air China (แอร์ไชน่าลิมิเต็ด) มีเจ้าหน้าที่รอต้อนรับและอำนวยความสะดวก"],note:"อย่าลืมพาสปอร์ต · ให้ยึดเวลานัดหมายตามใบเตรียมตัวฉบับนี้"},
+{n:1,dow:"ศุกร์",date:"4 ธ.ค. 2569",hero:null,title:"นัดพบกันที่สนามบิน · ออกเดินทางสู่ปักกิ่ง",toc:"นัดพบกัน 22:00 · CA 980 ออก 01:30",items:[
+ {time:"22:00",name:"นัดพบกันที่สนามบินสุวรรณภูมิ",p:["อาคารผู้โดยสารระหว่างประเทศ ชั้น 4 ประตูทางเข้าเคาน์เตอร์สายการบิน Air China (แอร์ไชน่าลิมิเต็ด) มีเจ้าหน้าที่รอต้อนรับและอำนวยความสะดวก"],note:"อย่าลืมพาสปอร์ต · ให้ยึดเวลานัดหมายตามใบเตรียมตัวฉบับนี้"},
  {time:"ก่อนออกเดินทาง",name:"เช็กอินและโหลดสัมภาระ",p:["กระเป๋าโหลดใต้ท้องเครื่องคนละ 1 ใบ น้ำหนักไม่เกิน 23 กก. ถือขึ้นเครื่องได้ไม่เกิน 5 กก. ตามโปรแกรม","พาวเวอร์แบงก์และยาประจำตัวต้องถือติดตัวขึ้นเครื่อง ดูรายละเอียดในหน้าเตรียมตัว"],link:["#/prep","ไปหน้าเตรียมตัวก่อนเดินทาง"]},
  {time:"01:30 · เช้ามืดวันที่ 5 ธ.ค.",name:"ออกเดินทางสู่กรุงปักกิ่ง",p:["สายการบิน Air China เที่ยวบิน CA 980 ใช้เวลาบินประมาณ 4 ชั่วโมง 40 นาที"],chips:["CA 980","BKK → PEK"]}
 ]},
@@ -76,7 +76,7 @@ function home(){
   h+='<div class="wrap"><div class="kick">BEIJING · 4 DAYS 2 NIGHTS</div><h1>ปักกิ่ง <em>4 วัน 2 คืน</em><br>กำแพงเมืองจีน · Universal</h1><p class="sub">พระราชวังต้องห้าม หอฟ้าเทียนถาน ซานลี่ถุน Universal Beijing Resort กำแพงเมืองจีนด่านจูหยงกวน และพระราชวังฤดูร้อน</p>';
   h+='<div class="facts"><span>4 – 7 ธ.ค. 2569</span><span>กรุงเทพฯ ⇄ ปักกิ่ง</span><span>Air China</span></div><a class="btn" href="#/trip">เริ่มดูข้อมูลทริป '+ICON.arr+'</a></div></section>';
   h+='<section class="toc"><div class="wrap"><div class="sec-k">Itinerary</div><h2 class="big">สารบัญการเดินทาง</h2><ul>';
-  h+='<li><a href="#/trip"><span class="no"><small>INFO</small>00</span><span class="t">ข้อมูลทริปและเที่ยวบิน</span><span class="d">นัดพร้อม 22:00 · CA 980 / CA 979 · ผู้ประสานงาน</span><span class="ar">'+ICON.arr+'</span></a></li>';
+  h+='<li><a href="#/trip"><span class="no"><small>INFO</small>00</span><span class="t">ข้อมูลทริปและเที่ยวบิน</span><span class="d">นัดพบกัน 22:00 · CA 980 / CA 979 · ผู้ประสานงาน</span><span class="ar">'+ICON.arr+'</span></a></li>';
   DAYS.forEach(function(d){h+='<li><a href="#/day'+d.n+'"><span class="no"><small>'+d.dow+' '+d.date.split(" ")[0]+'</small>0'+d.n+'</span><span class="t">'+d.title+'</span><span class="d">'+d.toc+'</span><span class="ar">'+ICON.arr+'</span></a></li>'});
   h+='<li><a href="#/hotel"><span class="no"><small>STAY</small>'+ICON.bed.replace("<svg","<svg style=\"width:30px;height:30px\"")+'</span><span class="t">Holiday Inn Beijing Daxing Movie Park</span><span class="d">ที่พัก 2 คืน · 5 และ 6 ธ.ค.</span><span class="ar">'+ICON.arr+'</span></a></li>';
   h+='<li><a href="#/prep"><span class="no"><small>PREP</small>'+ICON.chk.replace("<svg","<svg style=\"width:30px;height:30px\"")+'</span><span class="t">เตรียมตัวก่อนเดินทาง</span><span class="d">เช็กลิสต์ · เด็กเดินทางออกนอกประเทศ · ของห้ามเข้าจีน · อากาศ · เงิน · ซิม</span><span class="ar">'+ICON.arr+'</span></a></li>';
