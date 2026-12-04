@@ -384,3 +384,4 @@ noscript{display:block;padding:40px 20px;text-align:center}
 .tlact .btn{flex:1}
 .btn.danger{background:var(--red-d)}
 .pl-clear{margin-top:16px;width:100%;color:var(--red-d);border-color:var(--red-d)}
+.btn.pl-clear{display:flex;width:100%;max-width:100%;margin:16px 0 0;min-height:44px;height:auto;padding:10px 14px;white-space:normal;text-align:center;line-height:1.35;font-size:14.5px}
