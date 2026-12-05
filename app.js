@@ -264,7 +264,8 @@ function personHtml(p){
   return '<li><details class="tlperson" data-p="'+p.id+'"'+(open?' open':'')+'>'+sum+'<div class="pbody">'+body+'</div></details></li>';
 }
 function stayOf(night){var S=TLD.trip.stays;for(var i=0;i<S.length;i++)if(S[i].nights.indexOf(night)>=0)return S[i];return S[0]}
-function poolGet(st){var a=jget(TLPK);return a[st.id]||{}}
+var TLSEED={h1:{Twin:["512","513","570"],Double:["573","574","575"],Triple:["540","541","542"]}};
+function poolGet(st){var a=jget(TLPK);if(a[st.id])return a[st.id];var s=TLSEED[st.id]||{},o={};Object.keys(s).forEach(function(t){o[t]=s[t].slice()});return o}
 function poolSave(st,pool){var a=jget(TLPK);a[st.id]=pool;jset(TLPK,a)}
 function poolCount(pool){return TYPES.reduce(function(a,t){return a+(pool[t]||[]).length},0)}
 function typeOfNum(pool,num){for(var i=0;i<TYPES.length;i++)if((pool[TYPES[i]]||[]).indexOf(num)>=0)return TYPES[i];return null}
